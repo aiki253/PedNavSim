@@ -1,0 +1,41 @@
+# dataset playback: pedestrians replay recorded ETH/UCY motions and do not react to
+# the robot (HiCrowd's "offline" setting). Use with pedestrian=playback:
+#   uv run python -m crowdnav.evaluate sim=dataset_playback pedestrian=playback robot=orca
+scenario: dataset_playback
+time_limit: 100
+time_step: 0.25
+# bounds the number of concurrent pedestrians (observation array size); pedestrians
+# beyond this are delayed until a slot frees up. Peak concurrency at 4 fps per scene:
+# eth 26, hotel 18, zara1 20, zara2 18, univ 51
+human_num: 26
+human_num_range: 0
+arena_size: 16  # only affects rendering labels
+circle_radius: 8.485281374238571  # unused by this scenario
+predict_steps: 5
+pred_timestep: 0.25
+predict_method: truth
+randomize_attributes: false
+val_size: 100
+test_size: 500
+# unsupported here (recorded pedestrians have no goals) — must stay false
+run_until_humans_done: false
+
+dataset:
+  path: data/datasets
+  # scenes to draw episodes from: eth, hotel, zara1, zara2, univ
+  scenes: [eth]
+  # a case is valid when >= min_people pedestrians are inside the scene's focus region
+  min_people: 5
+  # candidate case frames are checked every interval_factor seconds
+  interval_factor: 3
+
+# pedestrians (radius/v_pref/fov describe the bodies; motion comes from the recording)
+humans:
+  radius: 0.3
+  v_pref: 1.0
+  visible: true
+  fov: 2.0
+  random_goal_changing: false
+  goal_change_chance: 0.0
+  end_goal_changing: false
+  end_goal_change_chance: 0.0

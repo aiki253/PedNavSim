@@ -1,0 +1,19 @@
+# reactive social-force robot (no learning)
+name: social_force
+obs:
+  type: state
+  sort_humans: false
+checkpoint: null
+
+params:
+  A: 2.0
+  B: 1.0
+  KI: 1.0
+
+body:
+  radius: 0.3
+  v_pref: 1.0
+  visible: false
+  fov: 2.0
+  sensor_range: 5
+  kinematics: holonomic

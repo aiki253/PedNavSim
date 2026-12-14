@@ -1,0 +1,7 @@
+name: orca
+params:
+  neighbor_dist: 10.0
+  safety_space: 0.15
+  time_horizon: 5.0
+  time_horizon_obst: 5.0
+  max_speed: 1.0

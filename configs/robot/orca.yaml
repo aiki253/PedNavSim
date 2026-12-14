@@ -1,0 +1,21 @@
+# reactive ORCA robot (no learning)
+name: orca
+obs:
+  type: state
+  sort_humans: false
+checkpoint: null
+
+params:
+  neighbor_dist: 10.0
+  safety_space: 0.15
+  time_horizon: 5.0
+  time_horizon_obst: 5.0
+  max_speed: 1.0
+
+body:
+  radius: 0.3
+  v_pref: 1.0
+  visible: false
+  fov: 2.0
+  sensor_range: 5
+  kinematics: holonomic

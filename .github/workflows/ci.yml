@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      # Python-RVO2's setup.py runs CMake in-tree, so the cached git checkout
+      # ends up with Makefiles pointing at an ephemeral build env's cmake that
+      # no longer exists on the next run ("cmake: No such file or directory").
+      # `uv cache clean` does not touch git checkouts, so drop them explicitly.
+      - name: Drop stale git-dependency build artifacts
+        run: rm -rf "$(uv cache dir)/git-v0"
+
+      # --locked fails if uv.lock is out of date with pyproject.toml.
+      # Python-RVO2 is built from source here; its build tools come from
+      # tool.uv.extra-build-dependencies.
+      - name: Sync dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Test
+        run: uv run pytest tests/ -q

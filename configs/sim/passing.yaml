@@ -1,0 +1,24 @@
+# Passing: bidirectional pedestrian flow in a long horizontal corridor (+x and -x);
+# the robot travels along the corridor. See crowdnav/envs/scenarios/passing.py.
+#   uv run python -m crowdnav.evaluate sim=passing robot=orca
+defaults:
+  - default
+
+scenario: passing
+human_num: 20
+# the scenario keeps a constant population (a pedestrian leaving through its exit line
+# is replaced by a new one entering at its flow's start end)
+human_num_range: 0
+# pedestrian corridor: x in [-length/2, length/2], y in [-width/2, width/2] (physical walls on both sides)
+corridor_length: 20
+corridor_width: 8
+# robot start/goal at x = -/+ robot_travel/2 (direction random per episode)
+robot_travel: 12
+# new pedestrians enter from a buffer of this depth just outside their flow's start end
+entrance_depth: 2
+# at reset no pedestrian starts closer than this to the robot
+robot_spawn_clearance: 2.0
+arena_size: 12  # only affects rendering labels
+
+# humans.random_goal_changing / end_goal_changing (default.yaml) are not used here:
+# goals are fixed beyond the far corridor end and the scenario handles arrivals itself

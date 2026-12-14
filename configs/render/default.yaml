@@ -1,0 +1,17 @@
+# visualization options (only used with eval.visualize=true / eval.video)
+# show_robot=false hides everything robot-related (body, goal, FOV, sensor
+# range) for crowd-only views; the simulation itself is unchanged
+show_robot: true
+show_sensor_range: true   # dashed circle at the robot's sensor range
+show_fov_lines: true      # dashed FOV boundary lines (drawn only when fov < 2*pi)
+# how per-human predictions are drawn:
+#   trajectory: MPC-style polyline with waypoint markers
+#   circles:    legacy one-circle-per-step rendering
+prediction_style: trajectory
+prediction_alpha: 0.35    # opacity of the predicted human trajectories
+
+# extra overlays for the MPPI-family policies (mppi, gst_mppi)
+mppi:
+  show_optimal_traj: true # weighted-average optimal robot trajectory
+  num_sampled_trajs: 10   # top-weighted sampled robot trajectories to draw (0 = none)
+  show_human_pred: true   # predicted human trajectories used by the MPPI cost

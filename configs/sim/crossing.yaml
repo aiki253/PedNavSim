@@ -1,0 +1,25 @@
+# Crossing: two perpendicular corridors forming a "+" junction with four pedestrian
+# flows (+x, -x, +y, -y); the robot goes straight through the junction along one of
+# them. See crowdnav/envs/scenarios/crossing.py (geometry shared with passing.py).
+#   uv run python -m crowdnav.evaluate sim=crossing robot=orca
+defaults:
+  - default
+
+scenario: crossing
+human_num: 20
+# the scenario keeps a constant population (a pedestrian leaving through its exit line
+# is replaced by a new one entering at its flow's start end)
+human_num_range: 0
+# each corridor: length along its axis, width across it, centered at the origin (physical walls on both sides)
+corridor_length: 20
+corridor_width: 8
+# robot start/goal at -/+ robot_travel/2 along its corridor (corridor and direction random)
+robot_travel: 12
+# new pedestrians enter from a buffer of this depth just outside their flow's start end
+entrance_depth: 2
+# at reset no pedestrian starts closer than this to the robot
+robot_spawn_clearance: 2.0
+arena_size: 12  # only affects rendering labels
+
+# humans.random_goal_changing / end_goal_changing (default.yaml) are not used here:
+# goals are fixed beyond the far corridor end and the scenario handles arrivals itself

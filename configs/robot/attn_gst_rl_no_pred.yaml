@@ -1,0 +1,33 @@
+# attn_gst_rl without trajectory prediction (ablation / DSRNN-style baseline)
+name: attn_gst_rl
+base: selfAttn_merge_srnn
+obs:
+  type: graph
+  sort_humans: true
+checkpoint: null
+gst_model_dir: null
+
+body:
+  radius: 0.3
+  v_pref: 1.0
+  visible: false
+  fov: 2.0
+  sensor_range: 5
+  kinematics: holonomic
+
+network:
+  human_node_rnn_size: 128
+  human_human_edge_rnn_size: 256
+  human_node_input_size: 3
+  human_human_edge_input_size: 2
+  human_node_output_size: 256
+  human_node_embedding_size: 64
+  human_human_edge_embedding_size: 64
+  attention_size: 64
+  seq_length: ${train.num_steps}
+  use_self_attn: true
+  use_hr_attn: true
+  sort_humans: true
+  num_processes: ${train.num_processes}
+  num_mini_batch: ${train.num_mini_batch}
+  spatial_edge_input_size: 2

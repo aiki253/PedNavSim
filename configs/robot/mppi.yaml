@@ -1,0 +1,29 @@
+# sampling-based MPC robot (MPPI, no learning)
+name: mppi
+obs:
+  type: state
+  sort_humans: false
+checkpoint: null
+
+params:
+  horizon: 16          # timesteps (16 * 0.25 s = 4 s lookahead)
+  num_samples: 1024
+  sigma: 0.5           # control noise std per axis
+  lambda_: 1.0         # temperature; or 'MPO' / 'LBPS' / 'ESSPS' for auto-tuning
+  exploration: 0.0     # fraction of purely random samples
+  max_speed: 1.0
+  goal_weight: 1.0
+  collision_weight: 1000.0
+  discomfort_dist: 0.25
+  discomfort_weight: 10.0
+  use_sg_filter: false
+  seed: 42
+  device: auto         # picks cuda > mps > cpu; set explicitly to pin one
+
+body:
+  radius: 0.3
+  v_pref: 1.0
+  visible: false
+  fov: 2.0
+  sensor_range: 5
+  kinematics: holonomic

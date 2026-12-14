@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crowdnav"
+version = "0.1.0"
+description = "Research base for robot navigation in pedestrian-rich environments (RL / MPC / reactive policies)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "torch>=2.4",
+    "gymnasium>=1.0",
+    "hydra-core>=1.3",
+    "matplotlib>=3.8",
+    "pandas>=2.0",
+    "pyrvo2",
+    "scipy>=1.11",
+    "wandb>=0.19",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.uv.sources]
+pyrvo2 = { git = "https://github.com/sybrenstuvel/Python-RVO2" }
+
+[tool.uv.extra-build-dependencies]
+# Python-RVO2 builds C++ via CMake at install time; cmake<4 still accepts its old
+# cmake_minimum_required, so no source patch is needed
+pyrvo2 = ["cython<3", "cmake<4", "setuptools", "wheel"]
+
+[tool.setuptools.packages.find]
+include = ["crowdnav*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# ported verbatim from the original repos; kept unformatted for diffability
+extend-exclude = [
+    "crowdnav/robot/attn_gst_rl/srnn_model.py",
+    "crowdnav/robot/attn_gst_rl/attn_srnn.py",
+    "crowdnav/robot/attn_gst_rl/storage.py",
+    "crowdnav/robot/attn_gst_rl/ppo.py",
+    "crowdnav/robot/attn_gst_rl/distributions.py",
+    "crowdnav/robot/attn_gst_rl/model.py",
+    "crowdnav/predictors/gst_model",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # bugbear
+]
+ignore = [
+    "E501", # line length is handled by the formatter
+    "E741", # O for a batched observation dict follows the original code
+    "B027", # empty non-abstract hook methods on ABCs are intentional
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

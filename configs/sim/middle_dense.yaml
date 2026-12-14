@@ -1,0 +1,10 @@
+# dense_playback, middle-density subset — constantly busy, borderline navigable.
+# Region density (19.25 m^2 central box): median 1.1-1.35, p90 1.45-1.6 ped/m^2;
+# median nearest-neighbor distance 0.55-0.58 m. Peak concurrency: 1a 73, 1b 68, 2c 63.
+#   uv run python -m crowdnav.evaluate sim=middle_dense pedestrian=playback robot=orca
+defaults:
+  - dense_playback
+
+human_num: 73
+dataset:
+  scenes: [topview_1a, topview_1b, topview_2c]

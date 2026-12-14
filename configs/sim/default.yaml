@@ -1,0 +1,32 @@
+# simulation world settings
+scenario: circle_crossing
+time_limit: 50
+time_step: 0.25
+human_num: 20
+# actual human count varies in [human_num - range, human_num + range]
+human_num_range: 0
+circle_radius: 8.485281374238571  # 6 * sqrt(2)
+arena_size: 6
+predict_steps: 5
+pred_timestep: 0.25
+# used by the 'graph_pred' observation: 'truth' or 'const_vel'
+predict_method: truth
+randomize_attributes: true
+val_size: 100
+test_size: 500
+# crowd-showcase mode: a human that reaches its goal leaves the scene, and the
+# episode ends when the whole crowd has left (or at time_limit) instead of on
+# robot events; requires both goal-changing flags below to be false (used for
+# the crowd-only videos)
+run_until_humans_done: false
+
+# pedestrians
+humans:
+  radius: 0.3
+  v_pref: 1.0
+  visible: true
+  fov: 2.0  # units of pi
+  random_goal_changing: true
+  goal_change_chance: 0.5
+  end_goal_changing: true
+  end_goal_change_chance: 1.0

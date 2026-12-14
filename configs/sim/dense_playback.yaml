@@ -1,0 +1,47 @@
+# dense-crowd playback: pedestrians replay the MADRAS Festival-of-Lights TopView
+# recordings (Dufour et al., Scientific Data 2025 — Place des Terreaux, Lyon, local
+# densities up to ~4 ped/m^2) and do not react to the robot. Use with pedestrian=playback:
+#   uv run python -m crowdnav.evaluate sim=dense_playback pedestrian=playback robot=orca
+scenario: dense_playback
+time_limit: 100
+time_step: 0.25
+# bounds the number of concurrent pedestrians (observation array size); pedestrians
+# beyond this are delayed until a slot frees up. Peak concurrency at 4 fps per scene:
+# topview_1a 73, 1b 68, 1c 50, 2a 110, 2b 122, 2c 63, 2d 49, 2e 48, 2f 30
+human_num: 122
+human_num_range: 0
+arena_size: 16  # only affects rendering labels
+circle_radius: 8.485281374238571  # unused by this scenario
+predict_steps: 5
+pred_timestep: 0.25
+predict_method: truth
+randomize_attributes: false
+val_size: 100
+test_size: 500
+# unsupported here (recorded pedestrians have no goals) — must stay false
+run_until_humans_done: false
+
+dataset:
+  path: data/datasets
+  # scenes to draw episodes from: topview_1a, topview_1b, topview_1c, topview_2a..topview_2f
+  scenes: [topview_1a, topview_1b, topview_1c, topview_2a, topview_2b, topview_2c,
+           topview_2d, topview_2e, topview_2f]
+  # a case is valid when >= min_people pedestrians are inside the scene's focus region
+  # (the ~19 m^2 central box of the camera footprint — 10 keeps episodes genuinely dense)
+  min_people: 10
+  # candidate case frames are checked every interval_factor seconds
+  interval_factor: 3
+
+# pedestrians (radius/v_pref/fov describe the bodies; motion comes from the recording)
+humans:
+  # 0.2 (≈ real shoulder half-width), not the repo-default 0.3: recorded nearest-neighbor
+  # distances are 0.50-0.60 m, so r=0.3 bodies would overlap constantly and leave no
+  # physically traversable gap for the r=0.3 robot
+  radius: 0.2
+  v_pref: 1.0
+  visible: true
+  fov: 2.0
+  random_goal_changing: false
+  goal_change_chance: 0.0
+  end_goal_changing: false
+  end_goal_change_chance: 0.0

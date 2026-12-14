@@ -1,0 +1,37 @@
+# sampling-based MPC robot (MPPI) with the GST trajectory predictor for the humans
+name: gst_mppi
+obs:
+  type: state
+  sort_humans: false
+checkpoint: null
+
+params:
+  # pretrained GST predictor (same checkpoint as attn_gst_rl)
+  gst_model_dir: models/gst_predictor/100-gumbel_social_transformer-faster_lstm-lr_0.001-init_temp_0.5-edge_head_0-ebd_64-snl_1-snh_8-seed_1000_rand/sj
+  pred_interval: 1        # sim steps per GST frame (= sim.pred_timestep / sim.time_step)
+  uncertainty_weight: 1.0 # >0 inflates the safety margin by the GST predictive std
+  gst_device: cpu         # predictor device (the tiny GST model is fastest on cpu)
+
+  # timesteps; 5 * 0.25 s = 1.25 s = the GST prediction length, so the cost only ever
+  # sees predicted waypoints (a longer horizon linearly extrapolates the last segment)
+  horizon: 5
+  num_samples: 1024
+  sigma: 0.5           # control noise std per axis
+  lambda_: 1.0         # temperature; or 'MPO' / 'LBPS' / 'ESSPS' for auto-tuning
+  exploration: 0.0     # fraction of purely random samples
+  max_speed: 1.0
+  goal_weight: 1.0
+  collision_weight: 1000.0
+  discomfort_dist: 0.25
+  discomfort_weight: 10.0
+  use_sg_filter: false
+  seed: 42
+  device: auto         # picks cuda > mps > cpu; set explicitly to pin one
+
+body:
+  radius: 0.3
+  v_pref: 1.0
+  visible: false
+  fov: 2.0
+  sensor_range: 5
+  kinematics: holonomic

@@ -1,0 +1,10 @@
+# dense_playback, low-density subset — dense but navigable (closest to ETH/UCY univ).
+# Region density (19.25 m^2 central box): median 0.3-0.83, p90 0.6-1.15 ped/m^2;
+# median nearest-neighbor distance 0.59-0.77 m. Peak concurrency: 1c 50, 2d 49, 2e 48, 2f 30.
+#   uv run python -m crowdnav.evaluate sim=low_dense pedestrian=playback robot=orca
+defaults:
+  - dense_playback
+
+human_num: 50
+dataset:
+  scenes: [topview_1c, topview_2d, topview_2e, topview_2f]

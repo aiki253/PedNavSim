@@ -1,0 +1,38 @@
+defaults:
+  - sim: default
+  - reward: default
+  - robot: attn_gst_rl
+  - pedestrian: orca
+  - train: ppo
+  - render: default
+  - _self_
+
+seed: 425
+device: cpu
+# output directory is managed by hydra (see hydra.run.dir)
+
+# experiment tracking (used by trainers; wandb.mode=disabled turns it off entirely)
+wandb:
+  mode: online  # online | offline | disabled
+  project: crowdnav
+  entity: null
+  group: null
+
+# evaluation options
+eval:
+  episodes: 500
+  visualize: false
+  # if >= 0, repeatedly run this test case
+  test_case: -1
+  # parallel evaluation processes; episodes are split into contiguous chunks
+  # that cover the same deterministic test cases as a sequential run
+  num_workers: 1
+  # if set, record the rendered episode(s) headlessly to this .gif path
+  # (combine with eval.episodes=1; mutually exclusive with eval.visualize)
+  video: null
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d_%H-%M-%S}_${hydra.job.name}
+  job:
+    chdir: false

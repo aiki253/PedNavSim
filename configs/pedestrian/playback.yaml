@@ -1,0 +1,4 @@
+# dataset playback: humans replay recorded trajectories and ignore the robot
+# (use together with sim=dataset_playback)
+name: playback
+params: {}

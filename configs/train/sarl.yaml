@@ -1,0 +1,33 @@
+# Deep V-learning hyperparameters for SARL (defaults from the original train.config)
+batch_size: 100
+
+# imitation learning (ORCA demonstrations)
+il_episodes: 3000
+il_epochs: 50
+il_learning_rate: 0.01
+# extra ORCA clearance when the robot is invisible to pedestrians
+il_safety_space: 0.15
+# parallel workers for demonstration collection (episodes are independent; the same
+# episode cases are run either way). null = all CPU cores, 1 = sequential in-process
+il_workers: null
+
+# reinforcement learning
+rl_learning_rate: 0.001
+# number of batches to train at the end of each training episode
+train_batches: 100
+# training episodes in the outer loop
+train_episodes: 10000
+# episodes sampled per training episode
+sample_episodes: 1
+target_update_interval: 50
+evaluation_interval: 1000
+val_episodes: 100
+test_episodes: 500
+capacity: 100000
+epsilon_start: 0.5
+epsilon_end: 0.1
+epsilon_decay: 4000
+checkpoint_interval: 1000
+# gradient clipping — required: this repo's reward scale is ~10x the original CrowdNav's
+max_grad_norm: 10.0
+resume: null  # RL checkpoint path to resume from (skips imitation learning)

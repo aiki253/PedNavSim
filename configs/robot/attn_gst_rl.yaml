@@ -1,0 +1,35 @@
+# attn_gst_rl: attention-graph RL with the GST trajectory predictor (CrowdNav++ full method)
+name: attn_gst_rl
+base: selfAttn_merge_srnn
+obs:
+  type: graph_gst
+  sort_humans: false  # the GST wrapper sorts after filling predictions
+# path to a trained checkpoint (.pt); required for evaluation
+checkpoint: models/attn_gst_rl/GST_predictor_rand/checkpoints/41665.pt
+gst_model_dir: models/gst_predictor/100-gumbel_social_transformer-faster_lstm-lr_0.001-init_temp_0.5-edge_head_0-ebd_64-snl_1-snh_8-seed_1000_rand/sj
+
+body:
+  radius: 0.3
+  v_pref: 1.0
+  visible: false
+  fov: 2.0  # units of pi
+  sensor_range: 5
+  kinematics: holonomic
+
+network:
+  human_node_rnn_size: 128
+  human_human_edge_rnn_size: 256
+  human_node_input_size: 3
+  human_human_edge_input_size: 2
+  human_node_output_size: 256
+  human_node_embedding_size: 64
+  human_human_edge_embedding_size: 64
+  attention_size: 64
+  seq_length: ${train.num_steps}
+  use_self_attn: true
+  use_hr_attn: true
+  sort_humans: true
+  num_processes: ${train.num_processes}
+  num_mini_batch: ${train.num_mini_batch}
+  # 2 without prediction, 2*(predict_steps+1) with prediction
+  spatial_edge_input_size: 12

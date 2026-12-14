@@ -1,0 +1,38 @@
+# SARL: Socially Attentive RL (Chen et al., ICRA 2019) — attention-pooled value network
+# with one-step-lookahead action selection, trained by deep V-learning (IL + RL).
+# Train with: uv run python -m crowdnav.train robot=sarl train=sarl
+# The original method was tuned on small crowds; consider sim.human_num=5 with
+# sim.randomize_attributes=false to reproduce the classic setting.
+name: sarl
+obs:
+  type: state
+  sort_humans: false
+# path to a trained value network (rl_model.pth); required for evaluation
+checkpoint: null
+
+# discount for the one-step lookahead (must match the value the network was trained with)
+gamma: 0.9
+
+# action space size is speed_samples * rotation_samples + 1
+speed_samples: 5
+rotation_samples: 16
+
+network:
+  mlp1_dims: [150, 100]
+  mlp2_dims: [100, 50]
+  attention_dims: [100, 100, 1]
+  mlp3_dims: [150, 100, 100, 1]
+  with_global_state: true
+  # occupancy maps (OM-SARL)
+  with_om: false
+  cell_num: 4
+  cell_size: 1.0
+  om_channel_size: 3
+
+body:
+  radius: 0.3
+  v_pref: 1.0
+  visible: false
+  fov: 2.0
+  sensor_range: 5
+  kinematics: holonomic

@@ -1,0 +1,49 @@
+# virtual environments
+.venv/
+venv/
+
+# experiment outputs (Hydra runs, checkpoints, logs)
+outputs/
+multirun/
+
+# python
+*.pyc
+*__pycache__*
+*.egg-info/
+build/
+dist/
+
+# tool caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+
+# editors
+.idea/
+.vscode/
+
+# data & pretrained artifacts
+# trajectory datasets: third-party, fetched by scripts/download_datasets.sh
+data/
+gst_datasets/
+gst_updated/scripts/data
+# weights live outside git: scripts/download_models.sh fetches the GST predictor and the
+# original CrowdNav++ checkpoint; other policy checkpoints are trained locally.
+# Exception: the small SARL value networks trained with this repo are tracked.
+models/*
+!models/sarl/
+models/sarl/*
+!models/sarl/num_20_invisible_robot/
+!models/sarl/num_5_invisible_robot/
+
+# personal experiment logs
+/EXPERIMENTS.md
+
+# scratch scripts
+train1.py
+test1.py
+test2.py
+check_env.py

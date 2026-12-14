@@ -1,0 +1,9 @@
+# dense_playback, high-density subset — crowd navigation at its physical limit.
+# Region density (19.25 m^2 central box): median 1.2-1.8, p90 2.4-2.5 ped/m^2;
+# median nearest-neighbor distance ~0.5 m. Peak concurrency: 2a 110, 2b 122.
+#   uv run python -m crowdnav.evaluate sim=high_dense pedestrian=playback robot=orca
+defaults:
+  - dense_playback
+
+dataset:
+  scenes: [topview_2a, topview_2b]

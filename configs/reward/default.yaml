@@ -1,0 +1,10 @@
+success_reward: 10
+collision_penalty: -20
+discomfort_dist: 0.25
+discomfort_penalty_factor: 10
+# 'circle': discomfort by current distance; 'future': by intrusion into ground-truth
+# future paths (test phase only — training always uses 'circle')
+danger_zone: future
+# penalty for intruding into predicted future positions (graph_pred observation)
+use_pred_penalty: false
+gamma: 0.99
